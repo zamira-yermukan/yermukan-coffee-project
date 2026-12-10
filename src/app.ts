@@ -1,8 +1,5 @@
-import { isProductCategory, menuItems } from "./data";
+import { searchCoffeeProducts } from "./api";
 import { renderMenu } from "./render";
-import { loadMenuItems, saveToStorage } from "./storage";
-import "./theme";
-import type { Product } from "./types";
 
 function getElement<T extends HTMLElement>(selector: string): T {
     const element = document.querySelector<T>(selector);
@@ -14,102 +11,119 @@ function getElement<T extends HTMLElement>(selector: string): T {
     return element;
 }
 
-const storedItems = loadMenuItems(menuItems);
-
 const searchInput = getElement<HTMLInputElement>("#search-input");
-const categoryFilter = getElement<HTMLSelectElement>("#category-filter");
-const addItemForm = getElement<HTMLFormElement>("#add-item-form");
+const menuContainer = getElement<HTMLDivElement>("#menu-container");
+const loadingState = getElement<HTMLDivElement>("#loading-state");
+const errorState = getElement<HTMLDivElement>("#error-state");
+const errorMessage = getElement<HTMLParagraphElement>("#error-message");
+const emptyState = getElement<HTMLParagraphElement>("#empty-state");
+const retryButton = getElement<HTMLButtonElement>("#retry-button");
+const searchStatus = getElement<HTMLParagraphElement>("#search-status");
 
-const nameInput = getElement<HTMLInputElement>("#item-name");
-const itemCategory = getElement<HTMLSelectElement>("#item-category");
-const priceInput = getElement<HTMLInputElement>("#item-price");
-const descriptionInput = getElement<HTMLTextAreaElement>("#item-description");
+let debounceTimer: number | undefined;
+let activeRequest: AbortController | undefined;
 
-const nameError = getElement<HTMLElement>("#name-error");
-const categoryError = getElement<HTMLElement>("#category-error");
-const priceError = getElement<HTMLElement>("#price-error");
-const descriptionError = getElement<HTMLElement>("#description-error");
-const formSuccess = getElement<HTMLElement>("#form-success");
+function setLoading(isLoading: boolean): void {
+    loadingState.hidden = !isLoading;
+    searchInput.setAttribute("aria-busy", String(isLoading));
 
-function filterMenu(): void {
-    const searchValue = searchInput.value.toLowerCase().trim();
-    const selectedCategory = categoryFilter.value;
-
-    const filteredItems = storedItems.filter((item) => {
-        const matchesName = item.name.toLowerCase().includes(searchValue);
-        const matchesCategory =
-            selectedCategory === "all" || item.category === selectedCategory;
-
-        return matchesName && matchesCategory;
-    });
-
-    renderMenu(filteredItems);
+    if (isLoading) {
+        errorState.hidden = true;
+        emptyState.hidden = true;
+        menuContainer.replaceChildren();
+        searchStatus.textContent = "Searching Open Food Facts...";
+    }
 }
 
-function handleSubmit(event: SubmitEvent): void {
-    event.preventDefault();
+function showEmptyState(message: string): void {
+    emptyState.textContent = message;
+    emptyState.hidden = false;
+    searchStatus.textContent = message;
+}
 
-    const name = nameInput.value.trim();
-    const category = itemCategory.value;
-    const price = priceInput.valueAsNumber;
-    const description = descriptionInput.value.trim();
+async function loadProducts(query: string): Promise<void> {
+    const normalizedQuery = query.trim();
 
-    nameError.textContent = "";
-    categoryError.textContent = "";
-    priceError.textContent = "";
-    descriptionError.textContent = "";
-    formSuccess.textContent = "";
-
-    let isValid = true;
-
-    if (name.length < 2) {
-        nameError.textContent = "Name must contain at least 2 characters.";
-        isValid = false;
-    }
-
-    if (!isProductCategory(category)) {
-        categoryError.textContent = "Please choose a category.";
-        isValid = false;
-    }
-
-    if (
-        priceInput.value.trim() === "" ||
-        !Number.isFinite(price) ||
-        price <= 0
-    ) {
-        priceError.textContent = "Enter a price greater than 0.";
-        isValid = false;
-    }
-
-    if (description.length < 5) {
-        descriptionError.textContent =
-            "Description must contain at least 5 characters.";
-        isValid = false;
-    }
-
-    if (!isValid || !isProductCategory(category)) {
+    if (!normalizedQuery) {
+        activeRequest?.abort();
+        setLoading(false);
+        errorState.hidden = true;
+        menuContainer.replaceChildren();
+        showEmptyState("Enter a product name to search.");
         return;
     }
 
-    const newItem: Product = {
-        id: Date.now(),
-        name,
-        category,
-        price,
-        description,
-        image: "https://placehold.co/500x350?text=New+Product"
-    };
+    activeRequest?.abort();
+    const controller = new AbortController();
+    activeRequest = controller;
 
-    storedItems.push(newItem);
-    saveToStorage("coffeeMenu", storedItems);
+    errorState.hidden = true;
+    emptyState.hidden = true;
+    setLoading(true);
 
-    addItemForm.reset();
-    filterMenu();
-    formSuccess.textContent = "Product added successfully.";
+    try {
+        const products = await searchCoffeeProducts(
+            normalizedQuery,
+            controller.signal
+        );
+
+        if (controller.signal.aborted) {
+            return;
+        }
+
+        setLoading(false);
+        renderMenu(products);
+
+        if (products.length === 0) {
+            showEmptyState("No products found. Try another search.");
+            return;
+        }
+
+        searchStatus.textContent = `Found ${products.length} products.`;
+    } catch (error: unknown) {
+        if (controller.signal.aborted) {
+            return;
+        }
+
+        setLoading(false);
+        menuContainer.replaceChildren();
+        errorMessage.textContent =
+            error instanceof Error
+                ? error.message
+                : "Something went wrong while loading products.";
+        errorState.hidden = false;
+        searchStatus.textContent = "Could not load products.";
+    }
 }
 
-searchInput.addEventListener("input", filterMenu);
-categoryFilter.addEventListener("change", filterMenu);
-addItemForm.addEventListener("submit", handleSubmit);
+function handleSearchInput(): void {
+    window.clearTimeout(debounceTimer);
+    const query = searchInput.value.trim();
 
-renderMenu(storedItems);
+    if (!query) {
+        activeRequest?.abort();
+        setLoading(false);
+        errorState.hidden = true;
+        menuContainer.replaceChildren();
+        showEmptyState("Enter a product name to search.");
+        return;
+    }
+
+    emptyState.hidden = true;
+    errorState.hidden = true;
+    debounceTimer = window.setTimeout(() => {
+        void loadProducts(query);
+    }, 500);
+}
+
+function retrySearch(): void {
+    const query = searchInput.value.trim() || "coffee";
+    searchInput.value = query;
+    void loadProducts(query);
+}
+
+searchInput.value = "coffee";
+searchInput.addEventListener("input", handleSearchInput);
+retryButton.addEventListener("click", retrySearch);
+
+void loadProducts("coffee");

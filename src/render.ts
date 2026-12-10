@@ -1,6 +1,9 @@
-import type { Product } from "./types";
+import type { CoffeeProduct } from "./types";
 
-export function renderMenu(items: readonly Product[]): void {
+const FALLBACK_IMAGE =
+    "https://placehold.co/500x350?text=Coffee+Product";
+
+export function renderMenu(products: readonly CoffeeProduct[]): void {
     const menuContainer = document.querySelector<HTMLDivElement>(
         "#menu-container"
     );
@@ -11,33 +14,39 @@ export function renderMenu(items: readonly Product[]): void {
 
     menuContainer.replaceChildren();
 
-    items.forEach((item) => {
+    products.forEach((product) => {
         const card = document.createElement("article");
         card.classList.add("menu-card");
 
         const image = document.createElement("img");
         image.className = "menu-card__image";
-        image.src = item.image;
-        image.alt = item.name;
+        image.src = product.imageUrl || FALLBACK_IMAGE;
+        image.alt = product.name;
+        image.loading = "lazy";
+        image.addEventListener(
+            "error",
+            () => {
+                image.src = FALLBACK_IMAGE;
+            },
+            { once: true }
+        );
 
         const title = document.createElement("h3");
         title.className = "menu-card__title";
-        title.textContent = item.name;
+        title.textContent = product.name;
 
-        const description = document.createElement("p");
-        description.className = "menu-card__description";
-        description.textContent = item.description;
+        const brand = document.createElement("p");
+        brand.className = "menu-card__description";
+        brand.textContent = product.brand;
 
-        const price = document.createElement("p");
-        price.className = "menu-card__price";
-        price.textContent = `${item.price.toLocaleString("en-US")} KZT`;
+        const link = document.createElement("a");
+        link.href = product.productUrl;
+        link.className = "button";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "View product";
 
-        const orderLink = document.createElement("a");
-        orderLink.href = "#contact";
-        orderLink.className = "button";
-        orderLink.textContent = "Order Now";
-
-        card.append(image, title, description, price, orderLink);
+        card.append(image, title, brand, link);
         menuContainer.appendChild(card);
     });
 }

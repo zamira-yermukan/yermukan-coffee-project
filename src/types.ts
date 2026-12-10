@@ -1,11 +1,24 @@
-export type ProductCategory = "Coffee" | "Tea" | "Desserts";
-export type Theme = "light" | "dark";
-
-export interface Product {
-    id: number;
-    name: string;
-    category: ProductCategory;
-    price: number;
-    description: string;
-    image: string;
+export interface OpenFoodFactsHit {
+    code?: string | null;
+    product_name?: string | null;
+    brands?: string[] | null;
+    image_url?: string | null;
 }
+
+export interface OpenFoodFactsSearchResponse {
+    hits: OpenFoodFactsHit[];
+    count: number;
+    page: number;
+    page_size: number;
+    page_count: number;
+}
+
+export interface CoffeeProduct {
+    code: string;
+    name: string;
+    brand: string;
+    imageUrl: string;
+    productUrl: string;
+}
+
+export type Theme = "light" | "dark";

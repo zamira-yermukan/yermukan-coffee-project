@@ -62,54 +62,46 @@
     </section>
 
     <section id="menu" class="menu">
-        <h2 class="section-title">Our Coffee Menu</h2>
-        <p class="menu__description">Find your favorite coffee!</p>
+        <h2 class="section-title">Coffee products</h2>
+        <p class="menu__description">
+            Search packaged coffee products from Open Food Facts.
+        </p>
 
         <div class="menu__controls">
-            <select id="category-filter" aria-label="Filter by category">
-                <option value="all">All categories</option>
-                <option value="Coffee">Coffee</option>
-                <option value="Tea">Tea</option>
-                <option value="Desserts">Desserts</option>
-            </select>
-
             <input
                 type="search"
                 id="search-input"
-                placeholder="Search coffee..."
-                aria-label="Search menu items"
+                value="coffee"
+                placeholder="Search coffee products..."
+                aria-label="Search coffee products"
+                aria-describedby="search-status"
+                autocomplete="off"
             >
         </div>
 
+        <p id="search-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+        <div id="loading-state" class="loading-state" role="status" hidden>
+            <span class="loading-spinner" aria-hidden="true"></span>
+            <span>Loading products...</span>
+        </div>
+
+        <div id="error-state" class="error-state" role="alert" hidden>
+            <p id="error-message">Products could not be loaded.</p>
+            <button id="retry-button" type="button" class="button">Try again</button>
+        </div>
+
+        <p id="empty-state" class="empty-state" hidden></p>
+
         <div class="menu__grid" id="menu-container"></div>
 
-        <form id="add-item-form" class="add-item-form">
-            <h3>Add a New Menu Item</h3>
-
-            <label for="item-name">Product name</label>
-            <input type="text" id="item-name" placeholder="Example: Matcha Latte">
-            <small class="error-message" id="name-error"></small>
-
-            <label for="item-category">Category</label>
-            <select id="item-category">
-                <option value="">Choose category</option>
-                <option value="Coffee">Coffee</option>
-                <option value="Tea">Tea</option>
-                <option value="Desserts">Desserts</option>
-            </select>
-            <small class="error-message" id="category-error"></small>
-
-            <label for="item-price">Price (KZT)</label>
-            <input type="number" id="item-price" placeholder="Example: 1200">
-            <small class="error-message" id="price-error"></small>
-
-            <label for="item-description">Description</label>
-            <textarea id="item-description" placeholder="Describe the product..."></textarea>
-            <small class="error-message" id="description-error"></small>
-
-            <button type="submit" class="button">Add Product</button>
-            <p id="form-success" role="status"></p>
-        </form>
+        <p class="api-attribution">
+            Product data by
+            <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer">
+                Open Food Facts
+            </a>
+            (Open Database License).
+        </p>
     </section>
 
     <section id="about" class="about">
@@ -131,15 +123,38 @@
 
         <form class="contact__form">
             <label class="contact__label" for="name">Your Name</label>
-            <input class="contact__input" type="text" id="name" name="name" placeholder="Enter your name" required>
+            <input
+                class="contact__input"
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
 
             <label class="contact__label" for="email">Your Email</label>
-            <input class="contact__input" type="email" id="email" name="email" placeholder="Enter your email" required>
+            <input
+                class="contact__input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
 
             <label class="contact__label" for="message">Your Message</label>
-            <textarea class="contact__input contact__input--textarea" id="message" name="message" rows="5" placeholder="Write your message" required></textarea>
+            <textarea
+                class="contact__input contact__input--textarea"
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Write your message"
+                required
+            ></textarea>
 
-            <button class="button contact__button" type="submit">Send Message</button>
+            <button class="button contact__button" type="submit">
+                Send Message
+            </button>
         </form>
     </section>
 
