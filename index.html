@@ -1,82 +1,188 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coffee Shop</title>
+    <title>Coffee House</title>
 
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f5eee6;
-        margin: 0;
-        padding: 40px;
-        text-align: center;
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    h1 {
-        color: #593b2a;
-    }
-
-    .card {
-        background-color: white;
-        width: 300px;
-        margin: 30px auto;
-        padding: 20px;
-        border-radius: 15px;
-        box-shadow: 0 4px 10px #cccccc;
-    }
-
-    .card img {
-        width: 100%;
-        border-radius: 10px;
-    }
-
-    .price {
-        color: #8b5e3c;
-        font-size: 22px;
-        font-weight: bold;
-    }
-
-    button {
-        background-color: #593b2a;
-        color: white;
-        border: none;
-        padding: 12px 25px;
-        border-radius: 8px;
-        cursor: pointer;
-    }
-
-    button:hover {
-        background-color: #8b5e3c;
-    }
-</style>
-
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<h1>Coffee Shop</h1>
-<p>Different flavors of delicious coffe:] </p>
+<header class="site-header">
+    <nav class="navbar">
+        <a href="#home" class="navbar__logo">Coffee House ☕</a>
 
-<div class="card">
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Switch to dark theme"
+        >
+            🌙
+        </button>
 
-    <img
-    src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Ballerina_Cappuccina.png"
-    alt="Cup of coffee"
->
-      
+        <input type="checkbox" id="menu-toggle" class="navbar__toggle">
 
-    <h2>Cappuccino</h2>
+        <label for="menu-toggle" class="navbar__burger" aria-label="Toggle navigation menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
 
-    <p class="price">990KZT</p>
+        <div class="navbar__links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About Us</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+</header>
 
-    <p>
-        A delicious cappuccino made with espresso
-        and creamy steamed milk.
-    </p>
+<main>
 
-    <button type="button">Order Now</button>
+    <section id="home" class="hero">
+        <div class="hero__content">
+            <h1 class="hero__title">Your Perfect Coffee Moment</h1>
+            <p class="hero__description">
+                Fresh coffee, cozy atmosphere, and happiness in every cup.
+            </p>
+            <a href="#menu" class="button">Explore Our Menu</a>
+        </div>
 
-</div>
+        <img
+            class="hero__image"
+            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600"
+            alt="Freshly prepared cup of coffee"
+        >
+    </section>
+
+    <section id="menu" class="menu">
+        <h2 class="section-title">Our Coffee Menu</h2>
+        <p class="menu__description">Find your favorite coffee!</p>
+
+        <div class="menu__controls">
+            <select id="category-filter" aria-label="Filter by category">
+                <option value="all">All categories</option>
+                <option value="Coffee">Coffee</option>
+                <option value="Tea">Tea</option>
+                <option value="Desserts">Desserts</option>
+            </select>
+
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Search coffee..."
+                aria-label="Search menu items"
+            >
+        </div>
+
+        <div class="menu__grid" id="menu-container"></div>
+
+        <form id="add-item-form" class="add-item-form">
+            <h3>Add a New Menu Item</h3>
+
+            <label for="item-name">Product name</label>
+            <input
+                type="text"
+                id="item-name"
+                placeholder="Example: Matcha Latte"
+            >
+            <small class="error-message" id="name-error"></small>
+
+            <label for="item-category">Category</label>
+            <select id="item-category">
+                <option value="">Choose category</option>
+                <option value="Coffee">Coffee</option>
+                <option value="Tea">Tea</option>
+                <option value="Desserts">Desserts</option>
+            </select>
+            <small class="error-message" id="category-error"></small>
+
+            <label for="item-price">Price (KZT)</label>
+            <input
+                type="number"
+                id="item-price"
+                placeholder="Example: 1200"
+            >
+            <small class="error-message" id="price-error"></small>
+
+            <label for="item-description">Description</label>
+            <textarea
+                id="item-description"
+                placeholder="Describe the product..."
+            ></textarea>
+            <small class="error-message" id="description-error"></small>
+
+            <button type="submit" class="button">Add Product</button>
+            <p id="form-success" role="status"></p>
+        </form>
+    </section>
+
+    <section id="about" class="about">
+        <h2 class="section-title">About Our Coffee House</h2>
+
+        <p class="about__text">
+            We believe that every day is better with good coffee.
+            Our coffee house offers freshly prepared drinks,
+            friendly service, and a cozy atmosphere.
+            Visit us and enjoy your favorite cup!
+        </p>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="contact__description">
+            Have a question? Send us a message!
+        </p>
+
+        <form class="contact__form">
+            <label class="contact__label" for="name">Your Name</label>
+            <input
+                class="contact__input"
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+                required
+            >
+
+            <label class="contact__label" for="email">Your Email</label>
+            <input
+                class="contact__input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label class="contact__label" for="message">Your Message</label>
+            <textarea
+                class="contact__input contact__input--textarea"
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Write your message"
+                required
+            ></textarea>
+
+            <button class="button contact__button" type="submit">
+                Send Message
+            </button>
+        </form>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2026 Coffee House. All rights reserved.</p>
+</footer>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
