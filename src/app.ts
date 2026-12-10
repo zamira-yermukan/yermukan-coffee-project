@@ -1,5 +1,6 @@
 import { searchCoffeeProducts } from "./api";
 import { renderMenu } from "./render";
+import "./theme";
 
 function getElement<T extends HTMLElement>(selector: string): T {
     const element = document.querySelector<T>(selector);
