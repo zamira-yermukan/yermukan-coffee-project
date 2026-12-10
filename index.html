@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 
@@ -87,11 +87,7 @@
             <h3>Add a New Menu Item</h3>
 
             <label for="item-name">Product name</label>
-            <input
-                type="text"
-                id="item-name"
-                placeholder="Example: Matcha Latte"
-            >
+            <input type="text" id="item-name" placeholder="Example: Matcha Latte">
             <small class="error-message" id="name-error"></small>
 
             <label for="item-category">Category</label>
@@ -104,18 +100,11 @@
             <small class="error-message" id="category-error"></small>
 
             <label for="item-price">Price (KZT)</label>
-            <input
-                type="number"
-                id="item-price"
-                placeholder="Example: 1200"
-            >
+            <input type="number" id="item-price" placeholder="Example: 1200">
             <small class="error-message" id="price-error"></small>
 
             <label for="item-description">Description</label>
-            <textarea
-                id="item-description"
-                placeholder="Describe the product..."
-            ></textarea>
+            <textarea id="item-description" placeholder="Describe the product..."></textarea>
             <small class="error-message" id="description-error"></small>
 
             <button type="submit" class="button">Add Product</button>
@@ -142,38 +131,15 @@
 
         <form class="contact__form">
             <label class="contact__label" for="name">Your Name</label>
-            <input
-                class="contact__input"
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Enter your name"
-                required
-            >
+            <input class="contact__input" type="text" id="name" name="name" placeholder="Enter your name" required>
 
             <label class="contact__label" for="email">Your Email</label>
-            <input
-                class="contact__input"
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your email"
-                required
-            >
+            <input class="contact__input" type="email" id="email" name="email" placeholder="Enter your email" required>
 
             <label class="contact__label" for="message">Your Message</label>
-            <textarea
-                class="contact__input contact__input--textarea"
-                id="message"
-                name="message"
-                rows="5"
-                placeholder="Write your message"
-                required
-            ></textarea>
+            <textarea class="contact__input contact__input--textarea" id="message" name="message" rows="5" placeholder="Write your message" required></textarea>
 
-            <button class="button contact__button" type="submit">
-                Send Message
-            </button>
+            <button class="button contact__button" type="submit">Send Message</button>
         </form>
     </section>
 
@@ -183,6 +149,6 @@
     <p>&copy; 2026 Coffee House. All rights reserved.</p>
 </footer>
 
-<script type="module" src="./js/app.js"></script>
+<script type="module" src="/src/app.ts"></script>
 </body>
 </html>

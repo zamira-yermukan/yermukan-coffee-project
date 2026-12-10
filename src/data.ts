@@ -1,4 +1,16 @@
-export const menuItems = [
+import type { Product, ProductCategory } from "./types";
+
+export const productCategories = [
+    "Coffee",
+    "Tea",
+    "Desserts"
+] as const satisfies readonly ProductCategory[];
+
+export function isProductCategory(value: string): value is ProductCategory {
+    return productCategories.some((category) => category === value);
+}
+
+export const menuItems: Product[] = [
     {
         id: 1,
         name: "Cappuccino",
