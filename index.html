@@ -17,6 +17,15 @@
     <nav class="navbar">
         <a href="#home" class="navbar__logo">Coffee House ☕</a>
 
+        <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle"
+            aria-label="Switch to dark theme"
+        >
+            🌙
+        </button>
+
         <input type="checkbox" id="menu-toggle" class="navbar__toggle">
 
         <label for="menu-toggle" class="navbar__burger" aria-label="Toggle navigation menu">
@@ -56,65 +65,62 @@
         <h2 class="section-title">Our Coffee Menu</h2>
         <p class="menu__description">Find your favorite coffee!</p>
 
-        <div class="menu__grid">
+        <div class="menu__controls">
+            <select id="category-filter" aria-label="Filter by category">
+                <option value="all">All categories</option>
+                <option value="Coffee">Coffee</option>
+                <option value="Tea">Tea</option>
+                <option value="Desserts">Desserts</option>
+            </select>
 
-            <article class="menu-card">
-                <img
-                    class="menu-card__image"
-                    src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=500"
-                    alt="Cappuccino"
-                >
-                <h3 class="menu-card__title">Cappuccino</h3>
-                <p class="menu-card__description">
-                    Espresso with creamy steamed milk.
-                </p>
-                <p class="menu-card__price">990 KZT</p>
-                <a href="#contact" class="button">Order Now</a>
-            </article>
-
-            <article class="menu-card">
-                <img
-                    class="menu-card__image"
-                    src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500"
-                    alt="Latte"
-                >
-                <h3 class="menu-card__title">Latte</h3>
-                <p class="menu-card__description">
-                    Smooth coffee with warm milk.
-                </p>
-                <p class="menu-card__price">1,090 KZT</p>
-                <a href="#contact" class="button">Order Now</a>
-            </article>
-
-            <article class="menu-card">
-                <img
-                    class="menu-card__image"
-                    src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?w=500"
-                    alt="Espresso"
-                >
-                <h3 class="menu-card__title">Espresso</h3>
-                <p class="menu-card__description">
-                    Strong coffee with a rich flavor.
-                </p>
-                <p class="menu-card__price">790 KZT</p>
-                <a href="#contact" class="button">Order Now</a>
-            </article>
-
-            <article class="menu-card">
-                <img
-                    class="menu-card__image"
-                    src="https://images.unsplash.com/photo-1551030173-122aabc4489c?w=500"
-                    alt="Americano"
-                >
-                <h3 class="menu-card__title">Americano</h3>
-                <p class="menu-card__description">
-                    Classic espresso with hot water.
-                </p>
-                <p class="menu-card__price">890 KZT</p>
-                <a href="#contact" class="button">Order Now</a>
-            </article>
-
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Search coffee..."
+                aria-label="Search menu items"
+            >
         </div>
+
+        <div class="menu__grid" id="menu-container"></div>
+
+        <form id="add-item-form" class="add-item-form">
+            <h3>Add a New Menu Item</h3>
+
+            <label for="item-name">Product name</label>
+            <input
+                type="text"
+                id="item-name"
+                placeholder="Example: Matcha Latte"
+            >
+            <small class="error-message" id="name-error"></small>
+
+            <label for="item-category">Category</label>
+            <select id="item-category">
+                <option value="">Choose category</option>
+                <option value="Coffee">Coffee</option>
+                <option value="Tea">Tea</option>
+                <option value="Desserts">Desserts</option>
+            </select>
+            <small class="error-message" id="category-error"></small>
+
+            <label for="item-price">Price (KZT)</label>
+            <input
+                type="number"
+                id="item-price"
+                placeholder="Example: 1200"
+            >
+            <small class="error-message" id="price-error"></small>
+
+            <label for="item-description">Description</label>
+            <textarea
+                id="item-description"
+                placeholder="Describe the product..."
+            ></textarea>
+            <small class="error-message" id="description-error"></small>
+
+            <button type="submit" class="button">Add Product</button>
+            <p id="form-success" role="status"></p>
+        </form>
     </section>
 
     <section id="about" class="about">
@@ -135,7 +141,6 @@
         </p>
 
         <form class="contact__form">
-
             <label class="contact__label" for="name">Your Name</label>
             <input
                 class="contact__input"
@@ -169,7 +174,6 @@
             <button class="button contact__button" type="submit">
                 Send Message
             </button>
-
         </form>
     </section>
 
@@ -179,5 +183,6 @@
     <p>&copy; 2026 Coffee House. All rights reserved.</p>
 </footer>
 
+<script type="module" src="./js/app.js"></script>
 </body>
 </html>
